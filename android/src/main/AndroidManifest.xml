@@ -1,0 +1,37 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  package="com.hushsense.hedera_wallet_connect">
+
+    <!--
+        Required for apps targeting Android 11 (API 30) and above
+        to check if specific wallet apps are installed.
+    -->
+    <queries>
+        <package android:name="app.hashpack.wallet" />
+        <package android:name="com.bladewallet.mobile" />
+        <package android:name="com.kabila.wallet" />
+    </queries>
+
+    <application>
+        <!--
+            This activity captures the callback from the wallet app after a
+            connection or transaction is approved/rejected.
+        -->
+        <activity
+            android:name=".DeepLinkActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!--
+                    Define the custom deep link scheme for your DApp.
+                    This should be unique to your application.
+                    Example: hushsense://wallet-connect
+                -->
+                <data android:scheme="hushsense" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
